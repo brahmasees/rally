@@ -97,3 +97,15 @@ Alternatives: Use `if` statements in `main.ts`. The screen changes are then spre
 Decision: Esc pauses the game and shows two buttons: RESUME and MENU. Esc again resumes the game. MENU goes to the title screen. Cmd+Q closes the app.
 Reason: The user asked for a way to stop a game and go to the home screen. One key gives the pause and the exit. The pause screen asks for a second action, so the user cannot lose a game by accident with one key.
 Alternatives: Esc goes directly to the title screen. Then one key can stop a game by accident.
+
+## D17: Make the CPU aim error larger when the ball is faster
+
+Decision: The CPU aim error is the level error × (ball speed ÷ serve speed).
+Reason: With a fixed error, the Medium and Hard CPUs never missed. A simulation of Medium against Medium did not end. A larger error at high speed causes misses in long rallies, as with a human player.
+Alternatives: A fixed error. Long rallies then do not end.
+
+## D18: Set the difficulty values from simulated matches
+
+Decision: Easy: speed 50%, delay 0.30 s, error ±50 px. Medium: speed 65%, delay 0.15 s, error ±34 px. Hard: speed 90%, delay 0.05 s, error ±18 px, off-center aim ±22 px.
+Reason: We played 30 games for each pair of CPU levels. Medium won 95% of points against Easy. Hard won 87% of points against Medium. Games between two CPUs of the same level were even, and each game ended. The values in the plan (Medium 80%, Hard 100%) made Medium and Hard perfect, so games between them did not end.
+Alternatives: The values in the plan. The simulation showed that those values do not work.

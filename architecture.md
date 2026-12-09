@@ -115,3 +115,21 @@ title ◀──menu── paused, over          over ──again──▶ play  
 ### Predicting the ball
 
 `predictY(ball, x)` gives the ball's y when it reaches column `x`. Straight line first: `y + vy · (time to reach x)`. Wall bounces are then handled by "folding": the ball's center moves in the band `[R, H−R]`; a bounce is a mirror, so the position repeats every 2 band-widths. Take the straight-line y modulo 2 widths; if it lands in the second half, mirror it back.
+
+### The CPU player
+
+`cpuInput(cpu, state, side)` is called every tick and returns the paddle's input, like a key press but possibly fractional (e.g. `0.65` = down at 65% speed). `step()` multiplies it by `PADDLE_SPEED`.
+
+1. **Notice:** when the ball turns toward the CPU (or away), it waits `delay` seconds (reaction time) and picks an `offset` = random aim error, scaled up with ball speed (fast balls are misjudged more), plus, on Hard, a deliberate off-center aim that sends the ball back at an angle.
+2. **Target:** ball coming → `predictY()` of where it will arrive (Easy just follows the ball's current y) + `offset`. Ball leaving → the center.
+3. **Move:** toward the target, never faster than the level's `speed`, and never past the target (no jitter).
+
+The `Cpu` object stores this between ticks. `main.ts` makes a new one per game, with the level picked on the menu.
+
+| Level  | Speed | Delay  | Aim error (at serve speed) | Predicts | Off-center aim |
+|--------|-------|--------|-----------|----------|------|
+| Easy   | 50%   | 0.30 s | ±50 px    | no       | — |
+| Medium | 65%   | 0.15 s | ±34 px    | yes      | — |
+| Hard   | 90%   | 0.05 s | ±18 px    | yes      | ±22 px |
+
+The paddle is 80 px tall, so an error beyond about ±48 px misses.
