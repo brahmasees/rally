@@ -85,3 +85,9 @@ Alternatives: Draw only the last state. This is simpler, but the movement is not
 Decision: Install `@fontsource/press-start-2p` and import the Latin subset. Vite puts the font file in the app.
 Reason: The font is a free pixel arcade font (SIL Open Font License). The app does not need a network connection. npm controls the font version.
 Alternatives: Load the font from Google Fonts. This does not work offline. Copy the font file into the repo by hand. Then npm does not control the version.
+
+## D15: Keep the screen changes in a separate table in `screens.ts`
+
+Decision: A table in `screens.ts` gives the next screen for each screen and action. `game.ts` contains only the physics.
+Reason: The table shows all screen changes in one location. Tests can examine each screen change without the physics. The plan put this logic in `game.ts`. A separate file keeps the two subjects apart.
+Alternatives: Use `if` statements in `main.ts`. The screen changes are then spread out in the code, and tests cannot examine them.

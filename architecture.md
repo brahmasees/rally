@@ -76,3 +76,14 @@ Pure logic, no drawing and no browser APIs, so it is unit-tested with Node (`src
   - 1 player: W/S **or** ↑/↓ move the left paddle.
   - 2 players: W/S move the left paddle, ↑/↓ the right.
 - Keys are read by `e.code` (physical key), so it works on any keyboard layout.
+
+## Screens: `src/screens.ts`
+
+The app is always on one screen: `title`, `levels` (pick Easy/Medium/Hard), `play`, `paused` or `over`. A table `moves` lists, for each screen, which action leads to which screen; `next(screen, action)` looks it up. An action that does not apply (e.g. Esc on the title) leaves the screen unchanged.
+
+```
+title ──onePlayer──▶ levels ──pickLevel──▶ play ◀──escape/resume── paused
+  │                    │                    │ escape ──────────────▶  │
+  └──twoPlayers──▶ play│◀──escape── (back)  └─gameOver─▶ over         │
+title ◀──menu── paused, over          over ──again──▶ play            │
+```
