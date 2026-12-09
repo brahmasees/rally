@@ -1,26 +1,33 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { newGame, step, bounceAngle, paddleX, H, R, PADDLE_H, PADDLE_W, BALL_SPEED, MAX_ANGLE, SPEEDUP } from './game.ts';
+import { newGame, step, bounceAngle, paddleX, W, H, R, DT, PADDLE_H, PADDLE_W, BALL_SPEED, MAX_ANGLE, SPEEDUP, SERVE_ANGLE, SERVE_DELAY, WIN_SCORE } from './game.ts';
 
 const idle = { left: 0, right: 0 };
 const near = (a: number, b: number) => assert.ok(Math.abs(a - b) < 1e-9, `${a} != ${b}`);
 
 // Places the ball just in front of the right paddle, moving into it.
-function atRightPaddle(dy = 0) {
+function playing() {
   const s = newGame();
+  s.serveIn = 0;
+  return s;
+}
+
+function atRightPaddle(dy = 0) {
+  const s = playing();
   Object.assign(s.ball, { x: paddleX(1) - R + 1, y: H / 2 + dy, vx: BALL_SPEED, vy: 0 });
   return s;
 }
 
 test('ball moves by its velocity', () => {
-  const s = newGame();
+  const s = playing();
+  s.ball.vx = BALL_SPEED;
   const x = s.ball.x;
   step(s, idle);
   assert.ok(s.ball.x > x);
 });
 
 test('ball reflects off the top wall', () => {
-  const s = newGame();
+  const s = playing();
   Object.assign(s.ball, { y: R + 1, vx: 0, vy: -360 });
   step(s, idle);
   assert.ok(s.ball.vy > 0);
@@ -28,7 +35,7 @@ test('ball reflects off the top wall', () => {
 });
 
 test('ball reflects off the bottom wall', () => {
-  const s = newGame();
+  const s = playing();
   Object.assign(s.ball, { y: H - R - 1, vx: 0, vy: 360 });
   step(s, idle);
   assert.ok(s.ball.vy < 0);
@@ -82,8 +89,47 @@ test('ball moving away from a paddle is not hit', () => {
 });
 
 test('ball behind the paddle front still bounces off the left paddle', () => {
-  const s = newGame();
+  const s = playing();
   Object.assign(s.ball, { x: paddleX(-1) + PADDLE_W + R - 1, y: H / 2, vx: -BALL_SPEED, vy: 0 });
   step(s, idle);
   assert.ok(s.ball.vx > 0);
+});
+
+test('ball waits at the center, then serves toward serveDir within ±30°', () => {
+  const s = newGame(() => 0.9);
+  assert.equal(s.serveDir, 1);
+  step(s, idle);
+  assert.equal(s.ball.vx, 0);
+  for (let i = 0; i < SERVE_DELAY / DT; i++) step(s, idle, () => 1);
+  assert.ok(s.ball.vx > 0);
+  near(Math.atan2(s.ball.vy, s.ball.vx), SERVE_ANGLE);
+});
+
+test('ball reaching the right wall scores for the left and serves toward the right', () => {
+  const s = playing();
+  Object.assign(s.ball, { x: W - R - 1, y: 20, vx: BALL_SPEED, vy: 0 });
+  step(s, idle);
+  assert.deepEqual(s.score, [1, 0]);
+  assert.equal(s.serveDir, 1);
+  assert.equal(s.serveIn, SERVE_DELAY);
+  assert.equal(s.ball.x, W / 2);
+});
+
+test('ball reaching the left wall scores for the right', () => {
+  const s = playing();
+  Object.assign(s.ball, { x: R + 1, y: 20, vx: -BALL_SPEED, vy: 0 });
+  step(s, idle);
+  assert.deepEqual(s.score, [0, 1]);
+  assert.equal(s.serveDir, -1);
+});
+
+test('first to 11 wins and the game stops', () => {
+  const s = playing();
+  s.score = [WIN_SCORE - 1, 3];
+  Object.assign(s.ball, { x: W - R - 1, y: 20, vx: BALL_SPEED, vy: 0 });
+  step(s, idle);
+  assert.equal(s.winner, -1);
+  const before = structuredClone(s);
+  step(s, { left: 1, right: 1 });
+  assert.deepEqual(s, before);
 });

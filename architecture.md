@@ -52,3 +52,10 @@ Pure logic, no drawing and no browser APIs, so it is unit-tested with Node (`src
 - A paddle is a rectangle; the ball is a circle. **Hit test:** find the point of the rectangle closest to the ball's center; if it is within `R`, they touch. A paddle only hits a ball moving toward it.
 - **Bounce (the classic rule):** where the ball hits sets the angle. Center → straight back; edge → up to 60° (`bounceAngle`). Each hit multiplies the speed by 1.05, up to `MAX_SPEED`.
 - **Spin:** 30% of the paddle's `vy` is added to the ball's `vy`. Swinging with the ball's direction speeds it up; against it slows it.
+
+### Scoring and serve
+
+- `score` is `[left, right]`. When the ball touches a side wall, the **other** side gets a point.
+- After a point the ball waits at the center for `SERVE_DELAY` (1 s, counted by `serveIn`), then serves **toward the player who lost the point** (`serveDir`), at a random angle within ±30°.
+- The first side to `WIN_SCORE` (11) sets `winner`; after that `step()` does nothing.
+- `rand` is passed into `newGame()` and `step()` (default `Math.random`), so tests and RL training can use a fixed random sequence.

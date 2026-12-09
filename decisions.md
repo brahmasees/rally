@@ -61,3 +61,15 @@ Alternatives: Mirror reflection. The player cannot aim the ball with this rule.
 Decision: The code does a circle-to-rectangle test. It does not use a physics library.
 Reason: The bounce rule (D9) is not a physical reflection. A physics engine would make the bounce rule more difficult to apply. The test is 4 lines.
 Alternatives: A physics engine, for example Matter.js.
+
+## D11: Serve toward the player who lost the point
+
+Decision: After a point, the ball waits 1 s at the center. Then it moves toward the player who lost the point, at a random angle between -30° and +30°. The first player with 11 points wins.
+Reason: These are the traditional rules. The 1 s wait gives the player time to see the score.
+Alternatives: Serve toward the player who won the point.
+
+## D12: Give the random function to `step()` as a parameter
+
+Decision: `newGame()` and `step()` get a `rand` function. The default is `Math.random`.
+Reason: Tests can make the serve angle fixed. The parity test (step 8) can use the same random numbers in TypeScript and in Python.
+Alternatives: Call `Math.random` directly. Tests then cannot make the serve angle fixed.
