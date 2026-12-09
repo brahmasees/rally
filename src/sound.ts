@@ -8,16 +8,22 @@ let muted = false;
 
 export const toggleMute = () => (muted = !muted);
 
-// Short square-wave beep at `delay` s from now; the AudioContext starts on first use, after a click has unlocked audio.
-function beep(freq: number, secs: number, delay = 0) {
+// Starts audio on the first user press, so the first sound has no start-up delay.
+export function warmUp() {
   audio ??= new AudioContext();
-  const t = audio.currentTime + delay;
-  const osc = audio.createOscillator(), gain = audio.createGain();
+  if (audio.state === 'suspended') audio.resume();
+  return audio;
+}
+
+// Short square-wave beep at `delay` s from now.
+function beep(freq: number, secs: number, delay = 0) {
+  const ctx = warmUp(), t = ctx.currentTime + delay;
+  const osc = ctx.createOscillator(), gain = ctx.createGain();
   osc.type = 'square';
   osc.frequency.value = freq;
   gain.gain.setValueAtTime(0.08, t);
   gain.gain.exponentialRampToValueAtTime(0.001, t + secs);
-  osc.connect(gain).connect(audio.destination);
+  osc.connect(gain).connect(ctx.destination);
   osc.start(t);
   osc.stop(t + secs);
 }
@@ -27,7 +33,7 @@ export function play(hit: Hit) {
 }
 
 export function playClick() {
-  if (!muted) beep(1200, 0.03);
+  if (!muted) beep(880, 0.06);
 }
 
 export function playJingle(won: boolean) {

@@ -188,4 +188,19 @@ Cmd+Q closes the app on all screens. macOS supplies this.
 
 ## The click sound
 
-The click listener calls `playClick()` for each button push. Enter and Space push a button with the same `click` event as the mouse. Thus all button pushes make the sound, on all screens.
+The click sound must start when the button goes down. The mouse `click` event occurs only when the mouse button comes up. Thus the code uses two listeners:
+
+```mermaid
+flowchart TB
+    A["Mouse button goes down on a button"] --> B["pointerdown listener:<br/>playClick()"]
+    C["Mouse button comes up"] --> D["click event, detail = 1"]
+    E["Enter or Space"] --> F["click event, detail = 0"]
+    D --> G{"detail = 0?"}
+    F --> G
+    G -->|"yes (keyboard)"| H["playClick()"]
+    G -->|"no (mouse, sound already played)"| I["no sound"]
+    H --> J["go(action)"]
+    I --> J
+```
+
+The `detail` property of a click event counts the mouse clicks. A click from the keyboard has `detail = 0`. Thus each push makes one sound, on all screens.

@@ -34,6 +34,7 @@ This log records each design decision. Each entry gives the decision, the reason
 | D26 | Show the word RALLY in the menu font on the app icon | Release |
 | D27 | Use the browser focus as the menu highlight | Interface |
 | D28 | Keep the technical documentation in `docs/` | Process |
+| D29 | Play the click sound when the button goes down | Sound |
 
 ## D1: Use TypeScript, Vite and Tauri
 
@@ -275,3 +276,11 @@ This log records each design decision. Each entry gives the decision, the reason
 **Reason:** The documents explain the full codebase to a reader who does not know TypeScript. Diagrams are easier to follow than long text. GitHub shows Mermaid diagrams directly, so no image files are necessary.
 
 **Alternatives:** Image files for the diagrams. These are difficult to change when the code changes.
+
+## D29: Play the click sound when the button goes down
+
+**Decision:** The click sound is 880 Hz for 0.06 s. A mouse push plays it when the mouse button goes down. A keyboard push plays it with the click event. The audio starts at the first key press or mouse press in the window.
+
+**Reason:** The first click sound (1200 Hz, 0.03 s) was too short to hear. It also came late for two reasons. The mouse click event occurs when the button comes up. The audio started only at the first sound, and the start takes time.
+
+**Alternatives:** Play the sound in the click event only. Then the mouse sound comes when the button comes up, and the user hears a delay.

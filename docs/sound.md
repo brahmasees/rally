@@ -24,7 +24,7 @@ flowchart LR
 | Paddle hit | 440 Hz | 0.06 s | `play('paddle')` |
 | Wall bounce | 220 Hz | 0.06 s | `play('wall')` |
 | Point | 110 Hz | 0.3 s | `play('point')` |
-| Button push | 1200 Hz | 0.03 s | `playClick()` |
+| Button push | 880 Hz | 0.06 s | `playClick()` |
 | Win | C, E, G, C (rising) | 0.75 s | `playJingle(true)` |
 | Loss | G, E, C, G (falling) | 1.14 s | `playJingle(false)` |
 
@@ -69,10 +69,25 @@ The tune starts 0.3 s late. In that time the beep of the last point ends.
 ## The audio context
 
 ```ts
-audio ??= new AudioContext();
+export function warmUp() {
+  audio ??= new AudioContext();
+  if (audio.state === 'suspended') audio.resume();
+  return audio;
+}
 ```
 
-A browser does not let a page play sound before the user does an action, for example a click or a key press. The code makes the `AudioContext` at the first sound. The first sound is always a button click, so audio is then permitted.
+A browser does not let a page play sound before the user does an action, for example a click or a key press. The start of an `AudioContext` also takes some time. Thus `main.ts` calls `warmUp()` at the first mouse press or key press in the window. When the first sound plays, the audio is already started.
+
+```mermaid
+sequenceDiagram
+    participant U as User
+    participant M as main.ts
+    participant A as AudioContext
+    U->>M: first key press or mouse press
+    M->>A: warmUp(): make and start
+    U->>M: pushes a button
+    M->>A: beep(): plays at once
+```
 
 ## Mute
 

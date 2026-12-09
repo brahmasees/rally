@@ -4,7 +4,7 @@ import { draw, snapshot, FONT } from './render.ts';
 import { trackKeys, trackMouse, readPaddles, mouseAxis } from './input.ts';
 import { next, type Action, type Screen } from './screens.ts';
 import { newCpu, cpuInput, type Level } from './cpu.ts';
-import { play, playClick, playJingle, toggleMute } from './sound.ts';
+import { play, playClick, playJingle, toggleMute, warmUp } from './sound.ts';
 import { focusFirst, moveFocus } from './menu.ts';
 
 const stage = document.getElementById('stage')!;
@@ -55,10 +55,14 @@ function go(action: Action) {
 const PREV = ['ArrowLeft', 'ArrowUp', 'KeyA', 'KeyW'], NEXT = ['ArrowRight', 'ArrowDown', 'KeyD', 'KeyS'];
 
 stage.addEventListener('mouseover', (e) => (e.target as HTMLElement).closest('button')?.focus());
+addEventListener('pointerdown', warmUp);
+addEventListener('keydown', warmUp);
+// Mouse: sound on press, not on release. Keyboard presses arrive as clicks with detail 0.
+stage.addEventListener('pointerdown', (e) => (e.target as HTMLElement).closest('button') && playClick());
 stage.addEventListener('click', (e) => {
   const button = (e.target as HTMLElement).closest('button');
   if (!button) return;
-  playClick();
+  if (e.detail === 0) playClick();
   if (button.dataset.level) level = button.dataset.level as Level;
   go(button.dataset.action as Action);
 });
