@@ -160,3 +160,5 @@ The paddle is 80 px tall, so an error beyond about ±48 px misses.
   - `npm run tauri build` — the release app and installers in `src-tauri/target/release/bundle/`. The first build compiles Rust and takes a few minutes.
 - The Rust files (`src/main.rs`, `src/lib.rs`, `Cargo.toml`) are Tauri's generated starter code and are not changed.
 - **Icon:** `assets/icon.svg` is the source (black rounded square, two paddles, round ball, dashed line). `npx tauri icon assets/icon.svg` generates `src-tauri/icons/` (including `icon.icns` for macOS). Only the sizes `tauri.conf.json` lists are kept.
+- **Packaging:** `bundle.targets` is `app` + `dmg`. `npm run tauri build` writes `src-tauri/target/release/bundle/dmg/Rally_<version>_aarch64.dmg` (about 3 MB). The `.dmg` holds `Rally.app` and an `Applications` shortcut to drag it onto.
+- **Signing:** `signingIdentity: "-"` is an ad-hoc signature, which Apple Silicon needs for the app to run at all. It is not notarized, so on another Mac the first launch needs right-click → Open.

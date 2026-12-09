@@ -127,3 +127,9 @@ Alternatives: Change the field size with the window. This changes the game, and 
 Decision: The content security policy (CSP) lets the page load files only from the app (`default-src 'self'`). Inline styles are permitted, because Vite adds style tags in development mode.
 Reason: The game does not need the network. The policy stops the page from loading external scripts.
 Alternatives: No CSP. This was the default of `tauri init`.
+
+## D22: Make an ad-hoc signed `.dmg` for Apple Silicon
+
+Decision: Tauri makes `Rally.app` and a `.dmg` with an ad-hoc signature. The build is for the CPU of this Mac (aarch64).
+Reason: Apple Silicon does not run an app without a signature. An ad-hoc signature does not need an Apple Developer account.
+Alternatives: Notarization. This removes the Gatekeeper warning on other Macs, but it needs a paid Apple Developer ID. A universal build (Intel and Apple Silicon). This needs a second Rust target and is not necessary now.
