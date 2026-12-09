@@ -87,3 +87,18 @@ title ──onePlayer──▶ levels ──pickLevel──▶ play ◀──esc
   └──twoPlayers──▶ play│◀──escape── (back)  └─gameOver─▶ over         │
 title ◀──menu── paused, over          over ──again──▶ play            │
 ```
+
+## Menus: `index.html` + `src/style.css`
+
+- The menus are normal HTML `<button>`s inside `#stage`, layered on top of the canvas (`.overlay` is `position: absolute` over it).
+- **Which elements show:** `main.ts` writes the current screen to `<body data-screen="...">`. An element with `data-for="title levels"` is visible only on those screens; CSS fades it in/out (`opacity` + `visibility`, 0.3 s). `visibility: hidden` also stops Tab from reaching hidden buttons.
+- **Symmetry:** each row is a flexbox centered on the stage, and every button has the same fixed width, so buttons sit at equal distances from the vertical center line.
+- **Hover:** at rest a button is a white border with white text; on hover or keyboard focus its fill fades to white and its text to black (`transition: 0.2s`).
+- **Clicks:** one listener on `#stage` reads the clicked button's `data-action` (e.g. `onePlayer`) and calls `go(action)`.
+
+## `src/main.ts` — tying it together
+
+- `go(action)` asks `next()` for the new screen. Entering `play` from anywhere but `paused` starts a new game. It then sets `body[data-screen]`.
+- Esc calls `go('escape')`.
+- The loop only runs physics on the `play` screen. On `title`/`levels` the canvas is cleared; on other screens the last game frame stays visible behind the overlay.
+- When `state.winner` is set, `go('gameOver')`.

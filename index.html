@@ -3,10 +3,31 @@
   <head>
     <meta charset="UTF-8" />
     <title>Rally</title>
+    <link rel="icon" href="data:," />
     <link rel="stylesheet" href="/src/style.css" />
   </head>
-  <body>
-    <canvas id="game" width="800" height="600"></canvas>
+  <body data-screen="title">
+    <div id="stage">
+      <canvas id="game" width="800" height="600"></canvas>
+
+      <section class="overlay" data-for="title levels">
+        <h1>RALLY</h1>
+        <div class="swap">
+          <div class="row" data-for="title">
+            <button data-action="onePlayer">1 PLAYER</button>
+            <button data-action="twoPlayers">2 PLAYERS</button>
+          </div>
+          <div class="col" data-for="levels">
+            <div class="row">
+              <button data-action="pickLevel" data-level="easy">EASY</button>
+              <button data-action="pickLevel" data-level="medium">MEDIUM</button>
+              <button data-action="pickLevel" data-level="hard">HARD</button>
+            </div>
+            <button class="link" data-action="escape">ESC BACK</button>
+          </div>
+        </div>
+      </section>
+    </div>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
