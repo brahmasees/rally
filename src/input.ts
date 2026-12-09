@@ -12,17 +12,28 @@ export function readPaddles(keys: Keys, twoPlayer: boolean) {
 
 export const MOUSE_BOOST = 3;
 const MOVE_KEYS = ['KeyW', 'KeyS', 'ArrowUp', 'ArrowDown'];
+const STEP = PADDLE_SPEED * DT; // paddle travel per tick at keyboard speed
 
-// Paddle input that chases the mouse, up to MOUSE_BOOST × keyboard speed; stops exactly on it.
-export const mouseAxis = (mouseY: number, paddleY: number) =>
-  Math.max(-MOUSE_BOOST, Math.min(MOUSE_BOOST, (mouseY - paddleY) / (PADDLE_SPEED * DT)));
+export type Mouse = { y: number | null; lastY: number; boost: number };
+
+// Paddle input chasing the mouse. The speed cap follows the mouse's own speed: keyboard speed
+// for catching up, up to MOUSE_BOOST × on a flick, then decays back within ~0.1 s.
+export function mouseAxis(m: Mouse, paddleY: number) {
+  if (m.y === null) return 0;
+  const flick = Math.abs(m.y - m.lastY) / STEP;
+  m.lastY = m.y;
+  m.boost = Math.min(MOUSE_BOOST, Math.max(1, flick, m.boost * 0.95));
+  return Math.max(-m.boost, Math.min(m.boost, (m.y - paddleY) / STEP));
+}
 
 // Mouse y in game units, or null once a movement key is pressed: the device used last is in control.
 export function trackMouse(stage: HTMLElement) {
-  const mouse = { y: null as number | null };
+  const mouse: Mouse = { y: null, lastY: 0, boost: 1 };
   addEventListener('mousemove', (e) => {
     const r = stage.getBoundingClientRect();
-    mouse.y = ((e.clientY - r.top) / r.height) * H;
+    const y = ((e.clientY - r.top) / r.height) * H;
+    if (mouse.y === null) mouse.lastY = y;
+    mouse.y = y;
   });
   addEventListener('keydown', (e) => MOVE_KEYS.includes(e.code) && (mouse.y = null));
   return mouse;

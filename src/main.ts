@@ -68,7 +68,7 @@ function frame(now: number) {
     prev = snapshot(state);
     const input = readPaddles(keys, twoPlayer);
     if (!twoPlayer) {
-      if (mouse.y !== null) input.left = mouseAxis(mouse.y, state.left.y);
+      if (mouse.y !== null) input.left = mouseAxis(mouse, state.left.y);
       input.right = cpuInput(cpu, state, 1);
     }
     play(step(state, input));
