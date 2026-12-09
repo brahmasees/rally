@@ -5,11 +5,12 @@ body { color: #fff; font-family: "Press Start 2P", monospace; }
 canvas { display: block; width: 800px; height: 600px; background: #000; }
 
 /* Elements tagged data-for="x y" are shown only on screens x and y, with a fade. */
-[data-for] { opacity: 0; visibility: hidden; transition: opacity 0.3s, visibility 0.3s; }
+/* visibility flips instantly when shown (so focus works at once) and after the fade when hidden. */
+[data-for] { opacity: 0; visibility: hidden; transition: opacity 0.3s, visibility 0s 0.3s; }
 body[data-screen="title"] [data-for~="title"],
 body[data-screen="levels"] [data-for~="levels"],
 body[data-screen="paused"] [data-for~="paused"],
-body[data-screen="over"] [data-for~="over"] { opacity: 1; visibility: visible; }
+body[data-screen="over"] [data-for~="over"] { opacity: 1; visibility: visible; transition: opacity 0.3s; }
 
 .overlay {
   position: absolute; inset: 0;
@@ -30,7 +31,8 @@ button {
   background: transparent; border: 4px solid #fff; cursor: pointer;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
-button:hover, button:focus-visible { background: #fff; color: #000; outline: none; }
+/* Hover moves focus (main.ts), so mouse and keyboard share one highlight. */
+button:focus { background: #fff; color: #000; outline: none; }
 button.link { width: auto; padding: 8px 12px; border: none; font-size: 12px; }
 
 body[data-screen="play"] { cursor: none; }

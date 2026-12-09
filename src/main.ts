@@ -5,6 +5,7 @@ import { trackKeys, trackMouse, readPaddles, mouseAxis } from './input.ts';
 import { next, type Action, type Screen } from './screens.ts';
 import { newCpu, cpuInput, type Level } from './cpu.ts';
 import { play, playJingle, toggleMute } from './sound.ts';
+import { focusFirst, moveFocus } from './menu.ts';
 
 const stage = document.getElementById('stage')!;
 const canvas = document.getElementById('game') as HTMLCanvasElement;
@@ -47,8 +48,13 @@ function go(action: Action) {
   }
   screen = to;
   document.body.dataset.screen = screen;
+  if (screen === 'play') (document.activeElement as HTMLElement | null)?.blur();
+  else focusFirst(screen);
 }
 
+const PREV = ['ArrowLeft', 'ArrowUp', 'KeyA', 'KeyW'], NEXT = ['ArrowRight', 'ArrowDown', 'KeyD', 'KeyS'];
+
+stage.addEventListener('mouseover', (e) => (e.target as HTMLElement).closest('button')?.focus());
 stage.addEventListener('click', (e) => {
   const button = (e.target as HTMLElement).closest('button');
   if (!button) return;
@@ -57,6 +63,8 @@ stage.addEventListener('click', (e) => {
 });
 addEventListener('keydown', (e) => {
   if (e.code === 'Escape') go('escape');
+  if (screen !== 'play' && PREV.includes(e.code)) moveFocus(screen, -1);
+  if (screen !== 'play' && NEXT.includes(e.code)) moveFocus(screen, 1);
   if (e.code === 'KeyM') toggleMute();
 });
 
@@ -80,4 +88,5 @@ function frame(now: number) {
   requestAnimationFrame(frame);
 }
 
+focusFirst(screen);
 document.fonts.load(`48px ${FONT}`).then(() => requestAnimationFrame(frame));
