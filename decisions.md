@@ -37,3 +37,15 @@ Alternatives: Draw the buttons on the canvas. This needs hit tests and animation
 Decision: A GitHub Actions workflow runs `npm test` and `npm run build` on Ubuntu for each push.
 Reason: Commits go directly to `main` without review. CI is the only automatic check. The workflow is one small file.
 Alternatives: Build the `.dmg` in CI. macOS runners use 10 times more minutes in a private repo. We build the `.dmg` locally.
+
+## D7: Advance the physics in fixed steps of 1/120 s
+
+Decision: `step()` always advances the game by 1/120 s. The render loop calls `step()` zero or more times for each frame.
+Reason: Fixed steps give the same result on 60 Hz and 120 Hz screens. Tests and the RL training get repeatable results. At the maximum ball speed, the ball moves less than its radius in one step, so it cannot pass through a paddle.
+Alternatives: Use the frame time as the step. The result changes with the frame rate, and a slow frame can let the ball pass through a paddle.
+
+## D8: `step()` changes the state object in place
+
+Decision: `step()` changes the state that it gets. It does not return a new state.
+Reason: This is the simplest code. It makes no new objects in each step, so RL training is faster.
+Alternatives: Return a new state for each step. This makes more objects and gives no advantage here.

@@ -36,3 +36,12 @@ Rally is a web page (HTML + TypeScript) that runs inside a native macOS window.
 ## CI
 
 `.github/workflows/test.yml` runs `npm test` and `npm run build` on GitHub for every push. Results: the repo's **Actions** tab.
+
+## Game logic: `src/game.ts`
+
+Pure logic, no drawing and no browser APIs, so it is unit-tested with Node (`src/game.test.ts`).
+
+- The field is `W × H` = 800 × 600 game units. The y-axis points **down** (canvas convention).
+- `State` holds everything about a game in progress. `newGame()` makes one.
+- `step(state)` advances the game by one fixed tick of `DT` = 1/120 s and **mutates** the state in place.
+- The ball is a circle of radius `R`. When its edge crosses the top or bottom wall, its `vy` flips sign (reflection).
