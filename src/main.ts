@@ -9,17 +9,21 @@ const ctx = canvas.getContext('2d')!;
 const keys = trackKeys();
 
 let screen: Screen = 'title';
+let twoPlayer = false;
 let state = newGame();
 let prev = snapshot(state);
 let acc = 0, last = performance.now();
 
+const results = { 1: ['YOU WIN', 'CPU WINS'], 2: ['PLAYER 1 WINS', 'PLAYER 2 WINS'] };
+
 function go(action: Action) {
   const to = next(screen, action);
+  if (action === 'onePlayer' || action === 'twoPlayers') twoPlayer = action === 'twoPlayers';
   if (to === 'play' && screen !== 'paused') {
     state = newGame();
     prev = snapshot(state);
   }
-  if (to === 'over') document.getElementById('result')!.textContent = state.winner === -1 ? 'YOU WIN' : 'CPU WINS';
+  if (to === 'over') document.getElementById('result')!.textContent = results[twoPlayer ? 2 : 1][state.winner === -1 ? 0 : 1];
   screen = to;
   document.body.dataset.screen = screen;
 }
@@ -36,7 +40,7 @@ function frame(now: number) {
   if (screen !== 'play') acc = 0;
   while (acc >= DT) {
     prev = snapshot(state);
-    step(state, readPaddles(keys, false));
+    step(state, readPaddles(keys, twoPlayer));
     acc -= DT;
   }
   if (state.winner && screen === 'play') go('gameOver');

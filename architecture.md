@@ -108,3 +108,4 @@ title ◀──menu── paused, over          over ──again──▶ play  
 - `paused` and `over` each have an overlay `<section class="dim">`: a 75% black layer over the frozen game, a heading and two buttons (`RESUME`/`MENU`, `PLAY AGAIN`/`MENU`).
 - **Leaving a game mid-way:** Esc → pause overlay → `MENU` returns to the title. Esc again (or `RESUME`) continues. Cmd+Q quits the app.
 - On entering `over`, `go()` writes the result text (`YOU WIN` / `CPU WINS`) into `#result`.
+- **2 players:** `go()` sets `twoPlayer` when `1 PLAYER` or `2 PLAYERS` is clicked. `readPaddles(keys, twoPlayer)` then splits the keys (W/S left, ↑/↓ right), and the result reads `PLAYER 1 WINS` / `PLAYER 2 WINS`.
