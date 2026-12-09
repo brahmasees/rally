@@ -1,8 +1,8 @@
 # Progress
 
-Current step: **0 — Repo and docs**
+Current step: **1 — Scaffold and CI**
 
-- [ ] 0. Repo and docs
+- [x] 0. Repo and docs
 - [ ] 1. Scaffold and CI
 - [ ] 2. Core physics
 - [ ] 3. Render, input, smooth loop
