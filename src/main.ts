@@ -4,7 +4,7 @@ import { draw, snapshot, FONT } from './render.ts';
 import { trackKeys, readPaddles } from './input.ts';
 import { next, type Action, type Screen } from './screens.ts';
 import { newCpu, cpuInput, type Level } from './cpu.ts';
-import { play, toggleMute } from './sound.ts';
+import { play, playJingle, toggleMute } from './sound.ts';
 
 const stage = document.getElementById('stage')!;
 const canvas = document.getElementById('game') as HTMLCanvasElement;
@@ -40,7 +40,10 @@ function go(action: Action) {
     prev = snapshot(state);
     cpu = newCpu(level);
   }
-  if (to === 'over') document.getElementById('result')!.textContent = results[twoPlayer ? 2 : 1][state.winner === -1 ? 0 : 1];
+  if (to === 'over') {
+    document.getElementById('result')!.textContent = results[twoPlayer ? 2 : 1][state.winner === -1 ? 0 : 1];
+    playJingle(twoPlayer || state.winner === -1);
+  }
   screen = to;
   document.body.dataset.screen = screen;
 }

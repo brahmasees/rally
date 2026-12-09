@@ -139,3 +139,9 @@ Alternatives: Notarization. This removes the Gatekeeper warning on other Macs, b
 Decision: Draw the ball as a square, 16 units wide. The collision test uses the same square.
 Reason: The user prefers a square ball, which is the look of the original arcade games. The collision shape is the same as the shape on the screen, so a hit occurs only when the square touches the paddle.
 Alternatives: Draw a square and keep the circle test. Then a corner of the square can go through the corner of a paddle without a hit.
+
+## D24: Play a short tune at the end of the game
+
+Decision: At the end of the game, play four square-wave notes. A win gives a rising tune (C, E, G, C). A loss gives a slow falling tune (G, E, C, G). The 2-player mode always plays the win tune.
+Reason: Arcade games tell the result with a short tune. The notes use the same oscillator as the other sounds, so there are no audio files.
+Alternatives: Audio files. These add files to the project for 4 notes.
