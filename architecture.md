@@ -133,3 +133,10 @@ The `Cpu` object stores this between ticks. `main.ts` makes a new one per game, 
 | Hard   | 90%   | 0.05 s | ±18 px    | yes      | ±22 px |
 
 The paddle is 80 px tall, so an error beyond about ±48 px misses.
+
+## Sound: `src/sound.ts`
+
+- `step()` returns a `Hit` — `'paddle'`, `'wall'`, `'point'` or `null` — saying what happened this tick. `main.ts` passes it to `play()`.
+- `play()` makes a short square-wave beep with the Web Audio API (an oscillator through a fading volume node), so there are no audio files. Paddle: 440 Hz, wall: 220 Hz, point: 110 Hz and longer.
+- Browsers only allow audio after a user action, so the `AudioContext` is created on the first beep, which always comes after a menu click.
+- `M` toggles mute.

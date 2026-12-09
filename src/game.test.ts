@@ -133,3 +133,14 @@ test('first to 11 wins and the game stops', () => {
   step(s, { left: 1, right: 1 });
   assert.deepEqual(s, before);
 });
+
+test('step reports what the ball hit', () => {
+  const wall = playing();
+  Object.assign(wall.ball, { y: R + 1, vx: 0, vy: -360 });
+  assert.equal(step(wall, idle), 'wall');
+  assert.equal(step(atRightPaddle(), idle), 'paddle');
+  const out = playing();
+  Object.assign(out.ball, { x: R + 1, y: 20, vx: -BALL_SPEED, vy: 0 });
+  assert.equal(step(out, idle), 'point');
+  assert.equal(step(playing(), idle), null);
+});

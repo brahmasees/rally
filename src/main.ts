@@ -4,6 +4,7 @@ import { draw, snapshot, FONT } from './render.ts';
 import { trackKeys, readPaddles } from './input.ts';
 import { next, type Action, type Screen } from './screens.ts';
 import { newCpu, cpuInput, type Level } from './cpu.ts';
+import { play, toggleMute } from './sound.ts';
 
 const canvas = document.getElementById('game') as HTMLCanvasElement;
 const ctx = canvas.getContext('2d')!;
@@ -38,7 +39,10 @@ document.getElementById('stage')!.addEventListener('click', (e) => {
   if (button.dataset.level) level = button.dataset.level as Level;
   go(button.dataset.action as Action);
 });
-addEventListener('keydown', (e) => e.code === 'Escape' && go('escape'));
+addEventListener('keydown', (e) => {
+  if (e.code === 'Escape') go('escape');
+  if (e.code === 'KeyM') toggleMute();
+});
 
 function frame(now: number) {
   acc += Math.min((now - last) / 1000, 0.25);
@@ -48,7 +52,7 @@ function frame(now: number) {
     prev = snapshot(state);
     const input = readPaddles(keys, twoPlayer);
     if (!twoPlayer) input.right = cpuInput(cpu, state, 1);
-    step(state, input);
+    play(step(state, input));
     acc -= DT;
   }
   if (state.winner && screen === 'play') go('gameOver');

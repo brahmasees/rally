@@ -109,3 +109,9 @@ Alternatives: A fixed error. Long rallies then do not end.
 Decision: Easy: speed 50%, delay 0.30 s, error ±50 px. Medium: speed 65%, delay 0.15 s, error ±34 px. Hard: speed 90%, delay 0.05 s, error ±18 px, off-center aim ±22 px.
 Reason: We played 30 games for each pair of CPU levels. Medium won 95% of points against Easy. Hard won 87% of points against Medium. Games between two CPUs of the same level were even, and each game ended. The values in the plan (Medium 80%, Hard 100%) made Medium and Hard perfect, so games between them did not end.
 Alternatives: The values in the plan. The simulation showed that those values do not work.
+
+## D19: Make the sounds with Web Audio oscillators
+
+Decision: Make each sound with a square-wave oscillator. `step()` returns the hit type (paddle, wall or point), and `main.ts` plays the related sound.
+Reason: The square wave gives the sound of an arcade game. There are no audio files to keep. `game.ts` does not use browser APIs, so the tests and the Python port stay simple.
+Alternatives: Audio files. These add files and do not give a better sound for short beeps. Play the sound inside `step()`. Then `game.ts` needs the browser, and the tests cannot run it.

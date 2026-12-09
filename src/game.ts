@@ -11,6 +11,7 @@ export type State = {
   ball: Ball; left: Paddle; right: Paddle;
   score: [number, number]; serveIn: number; serveDir: Side; winner: Side | null;
 };
+export type Hit = 'paddle' | 'wall' | 'point' | null;
 export type Input = { left: number; right: number }; // -1 up, 0 stay, 1 down
 
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
@@ -37,15 +38,16 @@ export function bounceAngle(ballY: number, paddleY: number) {
 }
 
 function hitPaddle(b: Ball, p: Paddle, side: Side) {
-  if (Math.sign(b.vx) !== side) return;
+  if (Math.sign(b.vx) !== side) return false;
   const x = paddleX(side), top = p.y - PADDLE_H / 2;
   const dx = b.x - clamp(b.x, x, x + PADDLE_W), dy = b.y - clamp(b.y, top, top + PADDLE_H);
-  if (dx * dx + dy * dy > R * R) return;
+  if (dx * dx + dy * dy > R * R) return false;
   const speed = Math.min(Math.hypot(b.vx, b.vy) * SPEEDUP, MAX_SPEED);
   const a = bounceAngle(b.y, p.y);
   b.vx = -side * speed * Math.cos(a);
   b.vy = speed * Math.sin(a) + p.vy * SPIN;
   b.x = side < 0 ? x + PADDLE_W + R : x - R;
+  return true;
 }
 
 function serve(s: State, rand: () => number) {
@@ -60,21 +62,24 @@ function point(s: State, scorer: Side) {
   s.serveDir = scorer === 1 ? -1 : 1;
 }
 
-export function step(s: State, input: Input, rand = Math.random) {
-  if (s.winner) return;
+// Advances one tick and reports what the ball hit, for sound.
+export function step(s: State, input: Input, rand = Math.random): Hit {
+  if (s.winner) return null;
   movePaddle(s.left, input.left);
   movePaddle(s.right, input.right);
   if (s.serveIn > 0) {
     if ((s.serveIn -= DT) <= 0) serve(s, rand);
-    return;
+    return null;
   }
   const b = s.ball;
   b.x += b.vx * DT;
   b.y += b.vy * DT;
-  if (b.y - R < 0) { b.y = R; b.vy = Math.abs(b.vy); }
-  if (b.y + R > H) { b.y = H - R; b.vy = -Math.abs(b.vy); }
-  hitPaddle(b, s.left, -1);
-  hitPaddle(b, s.right, 1);
+  let hit: Hit = null;
+  if (b.y - R < 0) { b.y = R; b.vy = Math.abs(b.vy); hit = 'wall'; }
+  if (b.y + R > H) { b.y = H - R; b.vy = -Math.abs(b.vy); hit = 'wall'; }
+  if (hitPaddle(b, s.left, -1) || hitPaddle(b, s.right, 1)) hit = 'paddle';
   if (b.x - R <= 0) point(s, 1);
   else if (b.x + R >= W) point(s, -1);
+  else return hit;
+  return 'point';
 }
