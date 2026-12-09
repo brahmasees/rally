@@ -4,7 +4,7 @@ import { draw, snapshot, FONT } from './render.ts';
 import { trackKeys, trackMouse, readPaddles, mouseAxis } from './input.ts';
 import { next, type Action, type Screen } from './screens.ts';
 import { newCpu, cpuInput, type Level } from './cpu.ts';
-import { play, playJingle, toggleMute } from './sound.ts';
+import { play, playClick, playJingle, toggleMute } from './sound.ts';
 import { focusFirst, moveFocus } from './menu.ts';
 
 const stage = document.getElementById('stage')!;
@@ -58,6 +58,7 @@ stage.addEventListener('mouseover', (e) => (e.target as HTMLElement).closest('bu
 stage.addEventListener('click', (e) => {
   const button = (e.target as HTMLElement).closest('button');
   if (!button) return;
+  playClick();
   if (button.dataset.level) level = button.dataset.level as Level;
   go(button.dataset.action as Action);
 });

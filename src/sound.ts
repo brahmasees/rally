@@ -26,6 +26,10 @@ export function play(hit: Hit) {
   if (hit && !muted) beep(...(tones[hit] as [number, number]));
 }
 
+export function playClick() {
+  if (!muted) beep(1200, 0.03);
+}
+
 export function playJingle(won: boolean) {
   if (muted) return;
   let at = 0.3; // after the final point beep
