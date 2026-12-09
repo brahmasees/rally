@@ -1,13 +1,25 @@
 import '@fontsource/press-start-2p/latin-400.css';
-import { newGame, step, DT } from './game.ts';
+import { newGame, step, DT, W, H } from './game.ts';
 import { draw, snapshot, FONT } from './render.ts';
 import { trackKeys, readPaddles } from './input.ts';
 import { next, type Action, type Screen } from './screens.ts';
 import { newCpu, cpuInput, type Level } from './cpu.ts';
 import { play, toggleMute } from './sound.ts';
 
+const stage = document.getElementById('stage')!;
 const canvas = document.getElementById('game') as HTMLCanvasElement;
 const ctx = canvas.getContext('2d')!;
+
+// Scales the 800×600 stage to fit the window; the canvas buffer matches real screen pixels so it stays sharp.
+function fit() {
+  const k = Math.min(innerWidth / W, innerHeight / H);
+  stage.style.transform = `translate(-50%, -50%) scale(${k})`;
+  canvas.width = Math.round(W * k * devicePixelRatio);
+  canvas.height = Math.round(H * k * devicePixelRatio);
+  ctx.setTransform(canvas.width / W, 0, 0, canvas.height / H, 0, 0);
+}
+addEventListener('resize', fit);
+fit();
 const keys = trackKeys();
 
 let screen: Screen = 'title';
@@ -33,7 +45,7 @@ function go(action: Action) {
   document.body.dataset.screen = screen;
 }
 
-document.getElementById('stage')!.addEventListener('click', (e) => {
+stage.addEventListener('click', (e) => {
   const button = (e.target as HTMLElement).closest('button');
   if (!button) return;
   if (button.dataset.level) level = button.dataset.level as Level;
@@ -56,7 +68,7 @@ function frame(now: number) {
     acc -= DT;
   }
   if (state.winner && screen === 'play') go('gameOver');
-  if (screen === 'title' || screen === 'levels') ctx.clearRect(0, 0, canvas.width, canvas.height);
+  if (screen === 'title' || screen === 'levels') ctx.clearRect(0, 0, W, H);
   else draw(ctx, state, prev, acc / DT);
   requestAnimationFrame(frame);
 }

@@ -1,8 +1,8 @@
 html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
-body { display: grid; place-items: center; color: #fff; font-family: "Press Start 2P", monospace; }
+body { color: #fff; font-family: "Press Start 2P", monospace; }
 
-#stage { position: relative; width: 800px; height: 600px; }
-canvas { display: block; background: #000; }
+#stage { position: absolute; left: 50%; top: 50%; width: 800px; height: 600px; }
+canvas { display: block; width: 800px; height: 600px; background: #000; }
 
 /* Elements tagged data-for="x y" are shown only on screens x and y, with a fade. */
 [data-for] { opacity: 0; visibility: hidden; transition: opacity 0.3s, visibility 0.3s; }

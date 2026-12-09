@@ -140,3 +140,9 @@ The paddle is 80 px tall, so an error beyond about ±48 px misses.
 - `play()` makes a short square-wave beep with the Web Audio API (an oscillator through a fading volume node), so there are no audio files. Paddle: 440 Hz, wall: 220 Hz, point: 110 Hz and longer.
 - Browsers only allow audio after a user action, so the `AudioContext` is created on the first beep, which always comes after a menu click.
 - `M` toggles mute.
+
+## Window scaling
+
+- All game logic and layout use a fixed 800 × 600 stage. `fit()` in `main.ts` runs on load and on every window resize:
+  - It scales the whole `#stage` (canvas + menus) by `k = min(window width / 800, window height / 600)` with a CSS `transform`, centered. The 4:3 shape is kept; the leftover space is black bars.
+  - It sets the canvas's **pixel buffer** to the real screen pixels (`800 · k · devicePixelRatio` wide) and `ctx.setTransform()` maps game units onto it. Drawing code still uses 800 × 600 units, but Retina screens get full sharpness instead of an upscaled blur.

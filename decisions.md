@@ -115,3 +115,9 @@ Alternatives: The values in the plan. The simulation showed that those values do
 Decision: Make each sound with a square-wave oscillator. `step()` returns the hit type (paddle, wall or point), and `main.ts` plays the related sound.
 Reason: The square wave gives the sound of an arcade game. There are no audio files to keep. `game.ts` does not use browser APIs, so the tests and the Python port stay simple.
 Alternatives: Audio files. These add files and do not give a better sound for short beeps. Play the sound inside `step()`. Then `game.ts` needs the browser, and the tests cannot run it.
+
+## D20: Scale one fixed 800 × 600 stage to the window
+
+Decision: The game and the menus use a fixed 800 × 600 area. A CSS scale makes the area fit the window and keeps the 4:3 shape. The canvas pixel buffer has the size of the screen pixels.
+Reason: The physics, the tests and the RL training do not change when the window size changes. One scale operation moves the game and the menus together. A buffer with the screen size keeps the image sharp on Retina screens.
+Alternatives: Change the field size with the window. This changes the game, and the trained AI does not work on a field with a different size.
