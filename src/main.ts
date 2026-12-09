@@ -4,7 +4,7 @@ import { draw, snapshot, FONT } from './render.ts';
 import { trackKeys, trackMouse, readPaddles, mouseAxis } from './input.ts';
 import { next, type Action, type Screen } from './screens.ts';
 import { newCpu, cpuInput, type Level } from './cpu.ts';
-import { play, playClick, playJingle, toggleMute, warmUp } from './sound.ts';
+import { play, playClick, playJingle, playTick, toggleMute, warmUp } from './sound.ts';
 import { focusFirst, moveFocus } from './menu.ts';
 
 const stage = document.getElementById('stage')!;
@@ -54,7 +54,12 @@ function go(action: Action) {
 
 const PREV = ['ArrowLeft', 'ArrowUp', 'KeyA', 'KeyW'], NEXT = ['ArrowRight', 'ArrowDown', 'KeyD', 'KeyS'];
 
-stage.addEventListener('mouseover', (e) => (e.target as HTMLElement).closest('button')?.focus());
+stage.addEventListener('mouseover', (e) => {
+  const button = (e.target as HTMLElement).closest('button');
+  if (!button || button === document.activeElement) return;
+  button.focus();
+  playTick();
+});
 addEventListener('pointerdown', warmUp);
 addEventListener('keydown', warmUp);
 // Mouse: sound on press, not on release. Keyboard presses arrive as clicks with detail 0.
@@ -68,8 +73,10 @@ stage.addEventListener('click', (e) => {
 });
 addEventListener('keydown', (e) => {
   if (e.code === 'Escape') go('escape');
-  if (screen !== 'play' && PREV.includes(e.code)) moveFocus(screen, -1);
-  if (screen !== 'play' && NEXT.includes(e.code)) moveFocus(screen, 1);
+  if (screen !== 'play' && (PREV.includes(e.code) || NEXT.includes(e.code))) {
+    moveFocus(screen, PREV.includes(e.code) ? -1 : 1);
+    playTick();
+  }
   if (e.code === 'KeyM') toggleMute();
 });
 

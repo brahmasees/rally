@@ -15,11 +15,11 @@ export function warmUp() {
   return audio;
 }
 
-// Short square-wave beep at `delay` s from now.
-function beep(freq: number, secs: number, delay = 0) {
+// Short beep at `delay` s from now; square wave unless told otherwise.
+function beep(freq: number, secs: number, delay = 0, wave: OscillatorType = 'square') {
   const ctx = warmUp(), t = ctx.currentTime + delay;
   const osc = ctx.createOscillator(), gain = ctx.createGain();
-  osc.type = 'square';
+  osc.type = wave;
   osc.frequency.value = freq;
   gain.gain.setValueAtTime(0.08, t);
   gain.gain.exponentialRampToValueAtTime(0.001, t + secs);
@@ -34,6 +34,11 @@ export function play(hit: Hit) {
 
 export function playClick() {
   if (!muted) beep(880, 0.06);
+}
+
+// Softer, lower tick for moving the menu highlight, so it differs from the press click.
+export function playTick() {
+  if (!muted) beep(440, 0.025, 0, 'triangle');
 }
 
 export function playJingle(won: boolean) {

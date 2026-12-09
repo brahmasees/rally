@@ -35,6 +35,7 @@ This log records each design decision. Each entry gives the decision, the reason
 | D27 | Use the browser focus as the menu highlight | Interface |
 | D28 | Keep the technical documentation in `docs/` | Process |
 | D29 | Play the click sound when the button goes down | Sound |
+| D30 | Play a soft tick when the menu highlight moves | Sound |
 
 ## D1: Use TypeScript, Vite and Tauri
 
@@ -284,3 +285,13 @@ This log records each design decision. Each entry gives the decision, the reason
 **Reason:** The first click sound (1200 Hz, 0.03 s) was too short to hear. It also came late for two reasons. The mouse click event occurs when the button comes up. The audio started only at the first sound, and the start takes time.
 
 **Alternatives:** Play the sound in the click event only. Then the mouse sound comes when the button comes up, and the user hears a delay.
+
+## D30: Play a soft tick when the menu highlight moves
+
+**Decision:** When the highlight moves to a different button, play a 440 Hz triangle-wave tick for 0.025 s. The keys and the mouse both cause the tick. A screen that opens and selects its first button does not cause the tick.
+
+**Reason:** Games give a sound for each move in a menu. The user asked for this feedback. A triangle wave at a lower frequency sounds softer than the push click, so the user can hear the difference between a move and a push.
+
+**Alternatives:**
+- A high square-wave blip. It sounds too much like the push click.
+- A tick only for the keys. Then the mouse and the keyboard give different feedback for the same change.

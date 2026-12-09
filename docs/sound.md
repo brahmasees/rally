@@ -14,6 +14,7 @@ flowchart LR
     A -->|"null"| N["no sound"]
     P --> B["beep(freq, secs)"]
     C["Button click"] --> D["playClick()"] --> B
+    T["Highlight moves"] --> TT["playTick()"] --> B
     E["go('gameOver')"] --> F["playJingle(won)"] --> B
 ```
 
@@ -24,7 +25,8 @@ flowchart LR
 | Paddle hit | 440 Hz | 0.06 s | `play('paddle')` |
 | Wall bounce | 220 Hz | 0.06 s | `play('wall')` |
 | Point | 110 Hz | 0.3 s | `play('point')` |
-| Button push | 880 Hz | 0.06 s | `playClick()` |
+| Button push | 880 Hz, square | 0.06 s | `playClick()` |
+| Highlight moves to another button | 440 Hz, triangle | 0.025 s | `playTick()` |
 | Win | C, E, G, C (rising) | 0.75 s | `playJingle(true)` |
 | Loss | G, E, C, G (falling) | 1.14 s | `playJingle(false)` |
 
@@ -40,7 +42,7 @@ flowchart LR
     G --> D["destination<br/>(speakers)"]
 ```
 
-1. The oscillator makes a square wave. A square wave has the sound of old arcade machines.
+1. The oscillator makes a square wave. A square wave has the sound of old arcade machines. The navigation tick uses a triangle wave. A triangle wave sounds softer, so the tick is different from the push click.
 2. The gain node controls the volume. The volume starts at 0.08 and falls quickly to 0.001. This makes a short "blip" with no click at the end.
 3. The oscillator stops after `secs` seconds. The browser then removes the nodes.
 

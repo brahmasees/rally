@@ -151,8 +151,8 @@ The selected button is the button with the browser focus. CSS gives the focused 
 flowchart LR
     A["Screen opens"] --> B["focusFirst():<br/>select the left button"]
     B --> C{"Key or mouse?"}
-    C -->|"arrow, A, D, W, S"| D["moveFocus():<br/>next or previous button,<br/>wraps at the end"]
-    C -->|"mouse over a button"| E["focus that button"]
+    C -->|"arrow, A, D, W, S"| D["moveFocus():<br/>next or previous button,<br/>wraps at the end.<br/>playTick()"]
+    C -->|"mouse over a different button"| E["focus that button.<br/>playTick()"]
     C -->|"Enter or Space"| F["browser clicks the button"]
     D --> C
     E --> C
@@ -162,6 +162,10 @@ flowchart LR
 ### One highlight only
 
 The CSS has no `:hover` style. When the mouse goes over a button, `main.ts` gives that button the focus. Thus the mouse and the keyboard move the same highlight, and only one button is white.
+
+### The navigation tick
+
+When the highlight moves to a different button, `playTick()` plays a soft, low tick. The arrow keys, A, D, W, S and the mouse all cause the tick. The tick does not play when a screen opens and selects its first button, and it does not play when the mouse goes over the button that is already selected.
 
 ### Which buttons belong to a screen
 
