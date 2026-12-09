@@ -91,3 +91,9 @@ Alternatives: Load the font from Google Fonts. This does not work offline. Copy 
 Decision: A table in `screens.ts` gives the next screen for each screen and action. `game.ts` contains only the physics.
 Reason: The table shows all screen changes in one location. Tests can examine each screen change without the physics. The plan put this logic in `game.ts`. A separate file keeps the two subjects apart.
 Alternatives: Use `if` statements in `main.ts`. The screen changes are then spread out in the code, and tests cannot examine them.
+
+## D16: Use Esc to pause, with RESUME and MENU on the pause screen
+
+Decision: Esc pauses the game and shows two buttons: RESUME and MENU. Esc again resumes the game. MENU goes to the title screen. Cmd+Q closes the app.
+Reason: The user asked for a way to stop a game and go to the home screen. One key gives the pause and the exit. The pause screen asks for a second action, so the user cannot lose a game by accident with one key.
+Alternatives: Esc goes directly to the title screen. Then one key can stop a game by accident.

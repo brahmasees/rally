@@ -102,3 +102,9 @@ title ◀──menu── paused, over          over ──again──▶ play  
 - Esc calls `go('escape')`.
 - The loop only runs physics on the `play` screen. On `title`/`levels` the canvas is cleared; on other screens the last game frame stays visible behind the overlay.
 - When `state.winner` is set, `go('gameOver')`.
+
+### Pause and game over
+
+- `paused` and `over` each have an overlay `<section class="dim">`: a 75% black layer over the frozen game, a heading and two buttons (`RESUME`/`MENU`, `PLAY AGAIN`/`MENU`).
+- **Leaving a game mid-way:** Esc → pause overlay → `MENU` returns to the title. Esc again (or `RESUME`) continues. Cmd+Q quits the app.
+- On entering `over`, `go()` writes the result text (`YOU WIN` / `CPU WINS`) into `#result`.

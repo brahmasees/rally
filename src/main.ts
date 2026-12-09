@@ -19,6 +19,7 @@ function go(action: Action) {
     state = newGame();
     prev = snapshot(state);
   }
+  if (to === 'over') document.getElementById('result')!.textContent = state.winner === -1 ? 'YOU WIN' : 'CPU WINS';
   screen = to;
   document.body.dataset.screen = screen;
 }

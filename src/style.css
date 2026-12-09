@@ -7,12 +7,16 @@ canvas { display: block; background: #000; }
 /* Elements tagged data-for="x y" are shown only on screens x and y, with a fade. */
 [data-for] { opacity: 0; visibility: hidden; transition: opacity 0.3s, visibility 0.3s; }
 body[data-screen="title"] [data-for~="title"],
-body[data-screen="levels"] [data-for~="levels"] { opacity: 1; visibility: visible; }
+body[data-screen="levels"] [data-for~="levels"],
+body[data-screen="paused"] [data-for~="paused"],
+body[data-screen="over"] [data-for~="over"] { opacity: 1; visibility: visible; }
 
 .overlay {
   position: absolute; inset: 0;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 72px;
 }
+.dim { background: rgba(0, 0, 0, 0.75); }
+h2 { margin: 0; font-size: 32px; font-weight: normal; }
 h1 { margin: 0; font-size: 80px; font-weight: normal; letter-spacing: 8px; }
 
 .swap { display: grid; justify-items: center; align-items: start; }
