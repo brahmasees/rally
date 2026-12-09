@@ -17,7 +17,7 @@ const STEP = PADDLE_SPEED * DT; // paddle travel per tick at keyboard speed
 export type Mouse = { y: number | null; lastY: number; boost: number };
 
 // Paddle input chasing the mouse. The speed cap follows the mouse's own speed: keyboard speed
-// for catching up, up to MOUSE_BOOST × on a flick, then decays back within ~0.1 s.
+// for catching up, up to MOUSE_BOOST × on a flick, then decays back within ~0.2 s.
 export function mouseAxis(m: Mouse, paddleY: number) {
   if (m.y === null) return 0;
   const flick = Math.abs(m.y - m.lastY) / STEP;
