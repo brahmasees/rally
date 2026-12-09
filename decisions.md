@@ -31,3 +31,9 @@ Alternatives: Training in TypeScript only. This gives one physics engine, but th
 Decision: Make the buttons and overlays with HTML elements over the canvas. Draw only the game on the canvas.
 Reason: CSS transitions give the hover fade without animation code. CSS flexbox keeps the buttons symmetric. HTML buttons work with Tab and Enter.
 Alternatives: Draw the buttons on the canvas. This needs hit tests and animation code.
+
+## D6: Run tests and the build in CI on each push
+
+Decision: A GitHub Actions workflow runs `npm test` and `npm run build` on Ubuntu for each push.
+Reason: Commits go directly to `main` without review. CI is the only automatic check. The workflow is one small file.
+Alternatives: Build the `.dmg` in CI. macOS runners use 10 times more minutes in a private repo. We build the `.dmg` locally.

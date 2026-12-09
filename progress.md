@@ -1,9 +1,9 @@
 # Progress
 
-Current step: **1 — Scaffold and CI**
+Current step: **2 — Core physics**
 
 - [x] 0. Repo and docs
-- [ ] 1. Scaffold and CI
+- [x] 1. Scaffold and CI
 - [ ] 2. Core physics
 - [ ] 3. Render, input, smooth loop
 - [ ] 4. Screens and navigation

@@ -32,3 +32,7 @@ Rally is a web page (HTML + TypeScript) that runs inside a native macOS window.
 - `type State = { ... }` describes the shape of an object.
 - `const` is a fixed binding, `let` can be reassigned.
 - `!` after a value (`getContext('2d')!`) tells TypeScript "this is not null".
+
+## CI
+
+`.github/workflows/test.yml` runs `npm test` and `npm run build` on GitHub for every push. Results: the repo's **Actions** tab.
