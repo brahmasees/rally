@@ -58,8 +58,8 @@ Alternatives: Mirror reflection. The player cannot aim the ball with this rule.
 
 ## D10: Write the collision code, do not use a physics engine
 
-Decision: The code does a circle-to-rectangle test. It does not use a physics library.
-Reason: The bounce rule (D9) is not a physical reflection. A physics engine would make the bounce rule more difficult to apply. The test is 4 lines.
+Decision: The code does a box-to-box test. It does not use a physics library.
+Reason: The bounce rule (D9) is not a physical reflection. A physics engine would make the bounce rule more difficult to apply. The test is 3 lines.
 Alternatives: A physics engine, for example Matter.js.
 
 ## D11: Serve toward the player who lost the point
@@ -133,3 +133,9 @@ Alternatives: No CSP. This was the default of `tauri init`.
 Decision: Tauri makes `Rally.app` and a `.dmg` with an ad-hoc signature. The build is for the CPU of this Mac (aarch64).
 Reason: Apple Silicon does not run an app without a signature. An ad-hoc signature does not need an Apple Developer account.
 Alternatives: Notarization. This removes the Gatekeeper warning on other Macs, but it needs a paid Apple Developer ID. A universal build (Intel and Apple Silicon). This needs a second Rust target and is not necessary now.
+
+## D23: Make the ball a square
+
+Decision: Draw the ball as a square, 16 units wide. The collision test uses the same square.
+Reason: The user prefers a square ball, which is the look of the original arcade games. The collision shape is the same as the shape on the screen, so a hit occurs only when the square touches the paddle.
+Alternatives: Draw a square and keep the circle test. Then a corner of the square can go through the corner of a paddle without a hit.

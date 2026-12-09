@@ -25,7 +25,5 @@ export function draw(ctx: CanvasRenderingContext2D, s: State, prev: Snapshot, t:
   ctx.fillRect(paddleX(-1), lerp(prev.ly, now.ly, t) - PADDLE_H / 2, PADDLE_W, PADDLE_H);
   ctx.fillRect(paddleX(1), lerp(prev.ry, now.ry, t) - PADDLE_H / 2, PADDLE_W, PADDLE_H);
 
-  ctx.beginPath();
-  ctx.arc(lerp(prev.bx, now.bx, t), lerp(prev.by, now.by, t), R, 0, Math.PI * 2);
-  ctx.fill();
+  ctx.fillRect(lerp(prev.bx, now.bx, t) - R, lerp(prev.by, now.by, t) - R, 2 * R, 2 * R);
 }

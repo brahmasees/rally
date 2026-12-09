@@ -144,3 +144,11 @@ test('step reports what the ball hit', () => {
   assert.equal(step(out, idle), 'point');
   assert.equal(step(playing(), idle), null);
 });
+
+test('square ball corner clipping the paddle corner counts as a hit', () => {
+  const s = playing();
+  const top = H / 2 - PADDLE_H / 2;
+  Object.assign(s.ball, { x: paddleX(1) - R * 0.9 - BALL_SPEED * DT, y: top - R * 0.9, vx: BALL_SPEED, vy: 0 });
+  step(s, idle);
+  assert.ok(s.ball.vx < 0);
+});

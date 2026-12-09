@@ -41,7 +41,7 @@ function hitPaddle(b: Ball, p: Paddle, side: Side) {
   if (Math.sign(b.vx) !== side) return false;
   const x = paddleX(side), top = p.y - PADDLE_H / 2;
   const dx = b.x - clamp(b.x, x, x + PADDLE_W), dy = b.y - clamp(b.y, top, top + PADDLE_H);
-  if (dx * dx + dy * dy > R * R) return false;
+  if (Math.abs(dx) > R || Math.abs(dy) > R) return false;
   const speed = Math.min(Math.hypot(b.vx, b.vy) * SPEEDUP, MAX_SPEED);
   const a = bounceAngle(b.y, p.y);
   b.vx = -side * speed * Math.cos(a);

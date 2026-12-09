@@ -44,12 +44,12 @@ Pure logic, no drawing and no browser APIs, so it is unit-tested with Node (`src
 - The field is `W × H` = 800 × 600 game units. The y-axis points **down** (canvas convention).
 - `State` holds everything about a game in progress. `newGame()` makes one.
 - `step(state)` advances the game by one fixed tick of `DT` = 1/120 s and **mutates** the state in place.
-- The ball is a circle of radius `R`. When its edge crosses the top or bottom wall, its `vy` flips sign (reflection).
+- The ball is a square, `2R` wide (`R` is its half-width). When its edge crosses the top or bottom wall, its `vy` flips sign (reflection).
 
 ### Paddles and bounces
 
 - `Input` is `{ left, right }`, each `-1` (up), `0` (stay) or `1` (down). `step(state, input)` moves each paddle at `PADDLE_SPEED` and clamps it inside the walls. The paddle's real velocity `vy` is stored, so it is 0 when it is pressed against a wall.
-- A paddle is a rectangle; the ball is a circle. **Hit test:** find the point of the rectangle closest to the ball's center; if it is within `R`, they touch. A paddle only hits a ball moving toward it.
+- Paddle and ball are both boxes. **Hit test:** find the point of the paddle closest to the ball's center; if it is within `R` on both axes, the boxes overlap. A paddle only hits a ball moving toward it.
 - **Bounce (the classic rule):** where the ball hits sets the angle. Center → straight back; edge → up to 60° (`bounceAngle`). Each hit multiplies the speed by 1.05, up to `MAX_SPEED`.
 - **Spin:** 30% of the paddle's `vy` is added to the ball's `vy`. Swinging with the ball's direction speeds it up; against it slows it.
 
@@ -62,7 +62,7 @@ Pure logic, no drawing and no browser APIs, so it is unit-tested with Node (`src
 
 ## Drawing and the game loop
 
-- `src/render.ts` → `draw()` paints one frame on the canvas: black background, dashed center line, scores, paddles, and the ball (a circle drawn with `ctx.arc`). Only black and white are used.
+- `src/render.ts` → `draw()` paints one frame on the canvas: black background, dashed center line, scores, paddles, and the square ball. Only black and white are used.
 - `src/main.ts` runs the loop with `requestAnimationFrame` (the browser calls `frame()` once per screen refresh, 60 or 120 times a second).
   - **Fixed step:** real elapsed time goes into an accumulator `acc`. While `acc ≥ DT`, run one `step()`. So physics always ticks at 120 Hz, whatever the screen rate.
   - **Interpolation:** before each `step()`, `snapshot()` saves positions to `prev`. `draw()` blends `prev` and the current positions by `t = acc / DT` (how far we are into the next tick). Movement looks smooth even when screen refreshes and physics ticks do not line up.
