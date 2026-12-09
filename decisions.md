@@ -151,3 +151,9 @@ Alternatives: Audio files. These add files to the project for 4 notes.
 Decision: In 1-player mode, the left paddle moves to the mouse position at a maximum of 3 times the keyboard speed. The last device that the player used (mouse or keys) controls the paddle. The 2-player mode does not use the mouse.
 Reason: The user wants fast paddle movements for trick shots. A fast paddle gives more spin (D9). A speed limit prevents a jump to the mouse position in one step. Without the limit, the spin would be too large. In 2-player mode, one mouse cannot belong to two players.
 Alternatives: Move the paddle directly to the mouse position. Then one step can give a very large paddle speed and a very large spin.
+
+## D26: Show the word "RALLY" in the menu font on the app icon
+
+Decision: The icon shows "RALLY" in white on a black rounded square. The SVG draws each pixel of the 8 × 8 font glyphs as a square.
+Reason: The user asked for the title text as the icon. The icon tool cannot load web fonts, so the letters are squares. With squares, the letters are the same as the font, pixel for pixel.
+Alternatives: An SVG text element. The icon tool cannot find the font, so it uses a different font.
