@@ -49,3 +49,15 @@ Alternatives: Use the frame time as the step. The result changes with the frame 
 Decision: `step()` changes the state that it gets. It does not return a new state.
 Reason: This is the simplest code. It makes no new objects in each step, so RL training is faster.
 Alternatives: Return a new state for each step. This makes more objects and gives no advantage here.
+
+## D9: Use the classic hit-position rule for the bounce angle
+
+Decision: The point where the ball hits the paddle sets the exit angle. The angle is 0° at the center and 60° at the edges. The ball speed increases by 5% for each hit, to a maximum of 900 units/s. The ball also gets 30% of the paddle velocity.
+Reason: This is the rule of the traditional game. The player can aim the ball. The paddle velocity lets a moving paddle increase or decrease the ball speed, as the user specified.
+Alternatives: Mirror reflection. The player cannot aim the ball with this rule.
+
+## D10: Write the collision code, do not use a physics engine
+
+Decision: The code does a circle-to-rectangle test. It does not use a physics library.
+Reason: The bounce rule (D9) is not a physical reflection. A physics engine would make the bounce rule more difficult to apply. The test is 4 lines.
+Alternatives: A physics engine, for example Matter.js.

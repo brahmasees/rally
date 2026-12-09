@@ -45,3 +45,10 @@ Pure logic, no drawing and no browser APIs, so it is unit-tested with Node (`src
 - `State` holds everything about a game in progress. `newGame()` makes one.
 - `step(state)` advances the game by one fixed tick of `DT` = 1/120 s and **mutates** the state in place.
 - The ball is a circle of radius `R`. When its edge crosses the top or bottom wall, its `vy` flips sign (reflection).
+
+### Paddles and bounces
+
+- `Input` is `{ left, right }`, each `-1` (up), `0` (stay) or `1` (down). `step(state, input)` moves each paddle at `PADDLE_SPEED` and clamps it inside the walls. The paddle's real velocity `vy` is stored, so it is 0 when it is pressed against a wall.
+- A paddle is a rectangle; the ball is a circle. **Hit test:** find the point of the rectangle closest to the ball's center; if it is within `R`, they touch. A paddle only hits a ball moving toward it.
+- **Bounce (the classic rule):** where the ball hits sets the angle. Center → straight back; edge → up to 60° (`bounceAngle`). Each hit multiplies the speed by 1.05, up to `MAX_SPEED`.
+- **Spin:** 30% of the paddle's `vy` is added to the ball's `vy`. Swinging with the ball's direction speeds it up; against it slows it.
