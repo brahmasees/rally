@@ -159,3 +159,4 @@ The paddle is 80 px tall, so an error beyond about ±48 px misses.
   - `npm run tauri dev` — the game in a native window with live reload.
   - `npm run tauri build` — the release app and installers in `src-tauri/target/release/bundle/`. The first build compiles Rust and takes a few minutes.
 - The Rust files (`src/main.rs`, `src/lib.rs`, `Cargo.toml`) are Tauri's generated starter code and are not changed.
+- **Icon:** `assets/icon.svg` is the source (black rounded square, two paddles, round ball, dashed line). `npx tauri icon assets/icon.svg` generates `src-tauri/icons/` (including `icon.icns` for macOS). Only the sizes `tauri.conf.json` lists are kept.
