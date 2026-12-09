@@ -109,3 +109,9 @@ title ◀──menu── paused, over          over ──again──▶ play  
 - **Leaving a game mid-way:** Esc → pause overlay → `MENU` returns to the title. Esc again (or `RESUME`) continues. Cmd+Q quits the app.
 - On entering `over`, `go()` writes the result text (`YOU WIN` / `CPU WINS`) into `#result`.
 - **2 players:** `go()` sets `twoPlayer` when `1 PLAYER` or `2 PLAYERS` is clicked. `readPaddles(keys, twoPlayer)` then splits the keys (W/S left, ↑/↓ right), and the result reads `PLAYER 1 WINS` / `PLAYER 2 WINS`.
+
+## CPU opponent: `src/cpu.ts`
+
+### Predicting the ball
+
+`predictY(ball, x)` gives the ball's y when it reaches column `x`. Straight line first: `y + vy · (time to reach x)`. Wall bounces are then handled by "folding": the ball's center moves in the band `[R, H−R]`; a bounce is a mirror, so the position repeats every 2 band-widths. Take the straight-line y modulo 2 widths; if it lands in the second half, mirror it back.
