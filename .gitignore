@@ -5,3 +5,8 @@ src-tauri/target/
 __pycache__/
 runs/
 .DS_Store
+
+# local project docs
+progress.md
+architecture.md
+decisions.md
