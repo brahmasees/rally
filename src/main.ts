@@ -1,7 +1,7 @@
 import '@fontsource/press-start-2p/latin-400.css';
 import { newGame, step, DT, W, H } from './game.ts';
 import { draw, snapshot, FONT } from './render.ts';
-import { trackKeys, readPaddles } from './input.ts';
+import { trackKeys, trackMouse, readPaddles, mouseAxis } from './input.ts';
 import { next, type Action, type Screen } from './screens.ts';
 import { newCpu, cpuInput, type Level } from './cpu.ts';
 import { play, playJingle, toggleMute } from './sound.ts';
@@ -21,6 +21,7 @@ function fit() {
 addEventListener('resize', fit);
 fit();
 const keys = trackKeys();
+const mouse = trackMouse(stage);
 
 let screen: Screen = 'title';
 let twoPlayer = false;
@@ -66,7 +67,10 @@ function frame(now: number) {
   while (acc >= DT) {
     prev = snapshot(state);
     const input = readPaddles(keys, twoPlayer);
-    if (!twoPlayer) input.right = cpuInput(cpu, state, 1);
+    if (!twoPlayer) {
+      if (mouse.y !== null) input.left = mouseAxis(mouse.y, state.left.y);
+      input.right = cpuInput(cpu, state, 1);
+    }
     play(step(state, input));
     acc -= DT;
   }

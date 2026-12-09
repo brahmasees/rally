@@ -163,3 +163,10 @@ The paddle is 80 px tall, so an error beyond about ±48 px misses.
 - **Packaging:** `bundle.targets` is `app` + `dmg`. `npm run tauri build` writes `src-tauri/target/release/bundle/dmg/Rally_<version>_aarch64.dmg` (about 3 MB). The `.dmg` holds `Rally.app` and an `Applications` shortcut to drag it onto.
 - **Signing:** `signingIdentity: "-"` is an ad-hoc signature, which Apple Silicon needs for the app to run at all. It is not notarized, so on another Mac the first launch needs right-click → Open.
 - **End of game:** `playJingle(won)` plays four notes in sequence (each beep is scheduled ahead with a delay): a rising C-E-G-C on a win, a slow falling G-E-C-G on a loss. It starts 0.3 s late, after the final point's beep. In 2-player mode there is always a winner at the keyboard, so it plays the victory jingle.
+
+## Mouse control (1 player only)
+
+- `trackMouse(stage)` converts the mouse's screen position to game units (using the stage's on-screen rectangle, so it works at any window size). Pressing a movement key sets it back to `null`, so **the device used last is in control**.
+- Each tick in 1-player mode, if the mouse is active, `mouseAxis(mouseY, paddleY)` makes the left paddle chase the mouse: input up to `MOUSE_BOOST` = 3, i.e. 3× keyboard speed, and it stops exactly on the mouse.
+- Faster paddle → more spin (`vy += paddleVy × 0.3`), so quick flicks give sharp, fast returns.
+- In 2-player mode the mouse is ignored. The cursor is hidden on the play screen.

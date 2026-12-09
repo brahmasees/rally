@@ -152,3 +152,10 @@ test('square ball corner clipping the paddle corner counts as a hit', () => {
   step(s, idle);
   assert.ok(s.ball.vx < 0);
 });
+
+test('a faster paddle adds more spin', () => {
+  const slow = atRightPaddle(), fast = atRightPaddle();
+  step(slow, { left: 0, right: 1 });
+  step(fast, { left: 0, right: 3 });
+  assert.ok(fast.ball.vy > slow.ball.vy);
+});

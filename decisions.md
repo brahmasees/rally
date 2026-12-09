@@ -145,3 +145,9 @@ Alternatives: Draw a square and keep the circle test. Then a corner of the squar
 Decision: At the end of the game, play four square-wave notes. A win gives a rising tune (C, E, G, C). A loss gives a slow falling tune (G, E, C, G). The 2-player mode always plays the win tune.
 Reason: Arcade games tell the result with a short tune. The notes use the same oscillator as the other sounds, so there are no audio files.
 Alternatives: Audio files. These add files to the project for 4 notes.
+
+## D25: Let the mouse move the paddle at 3 times the keyboard speed in 1-player mode
+
+Decision: In 1-player mode, the left paddle moves to the mouse position at a maximum of 3 times the keyboard speed. The last device that the player used (mouse or keys) controls the paddle. The 2-player mode does not use the mouse.
+Reason: The user wants fast paddle movements for trick shots. A fast paddle gives more spin (D9). A speed limit prevents a jump to the mouse position in one step. Without the limit, the spin would be too large. In 2-player mode, one mouse cannot belong to two players.
+Alternatives: Move the paddle directly to the mouse position. Then one step can give a very large paddle speed and a very large spin.
