@@ -73,3 +73,15 @@ Alternatives: Serve toward the player who won the point.
 Decision: `newGame()` and `step()` get a `rand` function. The default is `Math.random`.
 Reason: Tests can make the serve angle fixed. The parity test (step 8) can use the same random numbers in TypeScript and in Python.
 Alternatives: Call `Math.random` directly. Tests then cannot make the serve angle fixed.
+
+## D13: Show the state between physics steps with interpolation
+
+Decision: Draw each frame between the last two physics states. The position of the frame in the step interval sets the blend.
+Reason: Physics steps and screen refreshes do not occur at the same times. Without interpolation, the ball sometimes moves 2 steps in a frame and sometimes 0 steps. The user sees this as stutter.
+Alternatives: Draw only the last state. This is simpler, but the movement is not smooth.
+
+## D14: Use the "Press Start 2P" font from an npm package
+
+Decision: Install `@fontsource/press-start-2p` and import the Latin subset. Vite puts the font file in the app.
+Reason: The font is a free pixel arcade font (SIL Open Font License). The app does not need a network connection. npm controls the font version.
+Alternatives: Load the font from Google Fonts. This does not work offline. Copy the font file into the repo by hand. Then npm does not control the version.

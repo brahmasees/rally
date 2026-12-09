@@ -1,4 +1,24 @@
+import '@fontsource/press-start-2p/latin-400.css';
+import { newGame, step, DT } from './game.ts';
+import { draw, snapshot, FONT } from './render.ts';
+
 const canvas = document.getElementById('game') as HTMLCanvasElement;
 const ctx = canvas.getContext('2d')!;
-ctx.fillStyle = '#000';
-ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+const state = newGame();
+let prev = snapshot(state);
+let acc = 0, last = performance.now();
+
+function frame(now: number) {
+  acc += Math.min((now - last) / 1000, 0.25);
+  last = now;
+  while (acc >= DT) {
+    prev = snapshot(state);
+    step(state, { left: 0, right: 0 });
+    acc -= DT;
+  }
+  draw(ctx, state, prev, acc / DT);
+  requestAnimationFrame(frame);
+}
+
+document.fonts.load(`48px ${FONT}`).then(() => requestAnimationFrame(frame));

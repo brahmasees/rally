@@ -12,5 +12,8 @@
     "@types/node": "^26.6.11",
     "typescript": "^7.0.2",
     "vite": "^8.4.2"
+  },
+  "dependencies": {
+    "@fontsource/press-start-2p": "^5.3.1"
   }
 }

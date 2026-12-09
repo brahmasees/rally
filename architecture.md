@@ -59,3 +59,12 @@ Pure logic, no drawing and no browser APIs, so it is unit-tested with Node (`src
 - After a point the ball waits at the center for `SERVE_DELAY` (1 s, counted by `serveIn`), then serves **toward the player who lost the point** (`serveDir`), at a random angle within ±30°.
 - The first side to `WIN_SCORE` (11) sets `winner`; after that `step()` does nothing.
 - `rand` is passed into `newGame()` and `step()` (default `Math.random`), so tests and RL training can use a fixed random sequence.
+
+## Drawing and the game loop
+
+- `src/render.ts` → `draw()` paints one frame on the canvas: black background, dashed center line, scores, paddles, and the ball (a circle drawn with `ctx.arc`). Only black and white are used.
+- `src/main.ts` runs the loop with `requestAnimationFrame` (the browser calls `frame()` once per screen refresh, 60 or 120 times a second).
+  - **Fixed step:** real elapsed time goes into an accumulator `acc`. While `acc ≥ DT`, run one `step()`. So physics always ticks at 120 Hz, whatever the screen rate.
+  - **Interpolation:** before each `step()`, `snapshot()` saves positions to `prev`. `draw()` blends `prev` and the current positions by `t = acc / DT` (how far we are into the next tick). Movement looks smooth even when screen refreshes and physics ticks do not line up.
+  - Elapsed time is capped at 0.25 s, so a hidden tab does not run thousands of steps when it returns.
+- **Font:** `@fontsource/press-start-2p` is an npm package with the font file. Vite bundles it into the app, so it works offline. The loop starts after `document.fonts.load()`, so the first frame already uses the font.
