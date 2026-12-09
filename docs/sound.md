@@ -1,0 +1,79 @@
+# Sound
+
+This document explains how Rally makes its sounds. The code is in `sound.ts`. The app has no audio files. The code makes each sound from a simple wave.
+
+## From a hit to a sound
+
+`step()` in `game.ts` does not play sounds, because it does not use the browser. It returns a `Hit` value. `main.ts` gives this value to `play()`.
+
+```mermaid
+flowchart LR
+    A["step()"] -->|"'paddle'"| P["play()"]
+    A -->|"'wall'"| P
+    A -->|"'point'"| P
+    A -->|"null"| N["no sound"]
+    P --> B["beep(freq, secs)"]
+    C["Button click"] --> D["playClick()"] --> B
+    E["go('gameOver')"] --> F["playJingle(won)"] --> B
+```
+
+## The sounds
+
+| Event | Frequency | Duration | Function |
+|-------|-----------|----------|----------|
+| Paddle hit | 440 Hz | 0.06 s | `play('paddle')` |
+| Wall bounce | 220 Hz | 0.06 s | `play('wall')` |
+| Point | 110 Hz | 0.3 s | `play('point')` |
+| Button push | 1200 Hz | 0.03 s | `playClick()` |
+| Win | C, E, G, C (rising) | 0.75 s | `playJingle(true)` |
+| Loss | G, E, C, G (falling) | 1.14 s | `playJingle(false)` |
+
+In 2-player mode, one of the players always wins. Thus the game plays the win tune.
+
+## The Web Audio graph
+
+The Web Audio API connects sound nodes into a graph. Each `beep()` makes a small graph:
+
+```mermaid
+flowchart LR
+    O["OscillatorNode<br/>square wave<br/>frequency = freq"] --> G["GainNode<br/>volume 0.08,<br/>falls to 0.001"]
+    G --> D["destination<br/>(speakers)"]
+```
+
+1. The oscillator makes a square wave. A square wave has the sound of old arcade machines.
+2. The gain node controls the volume. The volume starts at 0.08 and falls quickly to 0.001. This makes a short "blip" with no click at the end.
+3. The oscillator stops after `secs` seconds. The browser then removes the nodes.
+
+```
+volume
+0.08 ┤█
+     │ █
+     │  ██
+     │    ███
+0    ┤       ████████
+     └──────────────── time
+     0             secs
+```
+
+## Tunes with a delay
+
+`beep()` has a `delay` parameter. The audio clock schedules each note at an exact future time. `playJingle()` schedules the four notes one after the other:
+
+```
+time (s)   0.3   0.4   0.5   0.6          1.05
+win        C5 ── E5 ── G5 ── C6 ──────────┤
+```
+
+The tune starts 0.3 s late. In that time the beep of the last point ends.
+
+## The audio context
+
+```ts
+audio ??= new AudioContext();
+```
+
+A browser does not let a page play sound before the user does an action, for example a click or a key press. The code makes the `AudioContext` at the first sound. The first sound is always a button click, so audio is then permitted.
+
+## Mute
+
+The M key calls `toggleMute()`. When `muted` is true, all the sound functions return at once.
