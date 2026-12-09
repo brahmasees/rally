@@ -1,0 +1,33 @@
+# Decisions
+
+Each entry records one design decision. The text uses ASD-STE100 Simplified Technical English.
+
+## D1: Use TypeScript, Vite and Tauri
+
+Decision: Write the game in TypeScript. Use Vite to build it. Use Tauri to make the macOS app.
+Reason: The game is one canvas and some buttons. A web page is the fastest way to make this. Tauri uses the macOS WebKit view, so the app is 5–10 MB. Tauri makes a `.dmg` with one command.
+Alternatives: Electron adds a 100 MB browser and gives no advantage here. Pygame needs PyInstaller, and PyInstaller packaging on macOS often fails. Swift: the user does not want Swift.
+
+## D2: Keep the code in a private GitHub repo named `rally`
+
+Decision: Keep the project in a private repo with the name `rally`.
+Reason: The name "Rally" is original. It does not use the trademarked name of the original arcade game.
+Alternatives: A public repo. The user can make the repo public later.
+
+## D3: Commit directly to `main`, one commit for each feature
+
+Decision: Make one commit for each substep and push it to `main`. Do not use branches.
+Reason: One developer works on the project. Small commits are easy to revert and easy to read with `git blame`.
+Alternatives: A branch and a pull request for each step. This adds a review stage that the user does not need.
+
+## D4: Train the RL opponent in Python and run it in TypeScript
+
+Decision: Train the network with PPO from stable-baselines3 on a Python copy of the physics. A parity test makes sure that the Python physics and the TypeScript physics give the same result. Export the weights to JSON. Run the network in TypeScript.
+Reason: stable-baselines3 is a tested PPO library. A PPO algorithm written from scratch is a risk. The app does not need an ML runtime, because the forward pass is approximately 20 lines.
+Alternatives: Training in TypeScript only. This gives one physics engine, but there is no mature PPO library for it.
+
+## D5: Make the menus with HTML and CSS, and draw the game on a canvas
+
+Decision: Make the buttons and overlays with HTML elements over the canvas. Draw only the game on the canvas.
+Reason: CSS transitions give the hover fade without animation code. CSS flexbox keeps the buttons symmetric. HTML buttons work with Tab and Enter.
+Alternatives: Draw the buttons on the canvas. This needs hit tests and animation code.
