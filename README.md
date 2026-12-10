@@ -10,11 +10,14 @@
   <img src="https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white" alt="TypeScript">
   <img src="https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white" alt="Vite">
   <img src="https://img.shields.io/badge/Tauri-24C8D8?logo=tauri&logoColor=white" alt="Tauri">
+  <img src="https://img.shields.io/badge/license-MIT-lightgrey" alt="MIT license">
 </p>
 
-<br>
+<a href="https://github.com/brahmasees/rally/releases/latest"><img src="https://img.shields.io/badge/Download%20for%20Mac-.dmg-000?style=for-the-badge&logo=apple&logoColor=white" alt="Download for Mac"></a>
 
-<img src="media/title.png" width="400" alt="Title screen"> <img src="media/play.png" width="400" alt="A rally in progress">
+<br><br>
+
+<img src="media/demo.gif" width="440" alt="A rally against the Hard CPU">
 
 <p>
   <a href="#how-to-play">How to play</a> ·
@@ -27,6 +30,10 @@
 </div>
 
 <br>
+
+## Download
+
+Get the `.dmg` from the [latest release](https://github.com/brahmasees/rally/releases/latest) (macOS, Apple Silicon). The app is not signed, so on first launch right-click it and choose **Open**.
 
 ## How to play
 
@@ -109,6 +116,6 @@ The `.dmg` lands in `src-tauri/target/release/bundle/dmg/`. `CI=true` skips the 
 
 [docs/](docs/README.md) explains the whole codebase with flowcharts: the game loop, physics, input, the CPU, menus, rendering, sound, testing and the build, plus a log of every design decision.
 
-## Credits
+## License
 
-Font: [Press Start 2P](https://fonts.google.com/specimen/Press+Start+2P) by CodeMan38, SIL Open Font License.
+MIT. Font: [Press Start 2P](https://fonts.google.com/specimen/Press+Start+2P) by CodeMan38, SIL Open Font License.
